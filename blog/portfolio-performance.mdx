@@ -1,17 +1,19 @@
 ---
-title: 'BourseHorus, une alternative à Portfolio Performance pour suivre son PEA et son CTO'
+title: 'Alternative à Portfolio Performance : BourseHorus pour PEA et CTO'
 date: '2026-12-06'
-lastmod: '2026-12-06'
+lastmod: '2026-12-18'
 tags: ['portefeuille']
 draft: false
-summary: 'Comparez BourseHorus et Portfolio Performance selon votre façon de suivre vos placements, vos dividendes et vos listes de surveillance.'
+summary: 'BourseHorus ou Portfolio Performance pour votre PEA ou votre CTO ? Comparez le suivi dans le navigateur, les fichiers locaux et les options d’import CSV.'
 images: []
 authors: ['default']
 ---
 
-Si vous suivez un PEA et un compte-titres ordinaire (CTO), BourseHorus vous permet de consulter vos positions, vos dividendes et vos listes de surveillance depuis le même navigateur. Portfolio Performance propose un logiciel de bureau open source, avec une application mobile distincte, des calculs de rendement documentés et des outils de rééquilibrage.
+**Choisissez BourseHorus** si vous voulez suivre gratuitement un PEA ou un compte-titres dans votre navigateur, sans installer de logiciel. Vous pouvez consulter vos positions et vos dividendes, puis ouvrir l’analyse d’un titre depuis le portefeuille.
 
-## Comment ça se passe avec BourseHorus ?
+**Gardez Portfolio Performance** si vous préférez gérer un fichier local, importer des relevés PDF compatibles ou suivre une allocation cible pour rééquilibrer votre portefeuille.
+
+## Suivre son PEA et son CTO dans le navigateur
 
 Prenons un PEA qui contient des ETF et un CTO qui contient des actions. Vous pouvez créer un portefeuille pour chaque compte, puis saisir vos transactions ou importer un CSV compatible. Le tableau de bord vous permet ensuite de consulter votre répartition, votre historique de performance et vos dividendes comptabilisés. Depuis le portefeuille, vous pouvez ouvrir l’analyse détaillée d’une position à côté de la liste de vos titres.
 
@@ -22,12 +24,27 @@ Si vous surveillez une action que vous ne détenez pas encore, ajoutez-la à une
 | Critère | BourseHorus | Portfolio Performance |
 | --- | --- | --- |
 | Accès | Application web accessible depuis un navigateur. | Logiciel de bureau pour Windows, macOS et Linux, avec une application mobile distincte. |
-| Saisie et import | Saisie manuelle et import de transactions depuis un CSV compatible. | Saisie manuelle, import CSV et prise en charge de relevés PDF compatibles. |
+| Saisie et import | Saisie manuelle et import d’un CSV compatible. Les fichiers Excel doivent être exportés en CSV. | Saisie manuelle, import CSV et prise en charge de relevés PDF compatibles. |
 | Analyse | Vue des positions, de l’allocation, des dividendes et du risque, avec analyse détaillée d’un titre depuis le portefeuille. | Rapports de performance, rendement pondéré dans le temps (TTWROR), taux de rendement interne (TRI) et rééquilibrage selon l’allocation cible. |
 | Données | Portefeuilles accessibles via un compte BourseHorus. | Projet open source avec stockage en XML et options d’export. |
 
 Les fonctionnalités de Portfolio Performance sont décrites dans son [manuel officiel](https://help.portfolio-performance.info/en/about/), son [guide d’import](https://help.portfolio-performance.info/en/reference/file/import/) et sa [page de téléchargement](https://www.portfolio-performance.info/en/download).
 
-**BourseHorus est particulièrement adapté si vous voulez consulter rapidement vos comptes et passer du suivi d’une position à l’analyse d’un titre dans le navigateur.** Si votre priorité est de travailler à partir d’un fichier local, d’importer des PDF de courtier compatibles ou de rééquilibrer selon une allocation cible, Portfolio Performance mérite d’être essayé.
+## Comment reprendre un portefeuille de Portfolio Performance ?
 
-[Découvrir le suivi de portefeuille](/features/portfolio) · [Créer un compte BourseHorus](/signup)
+Vous pouvez tester le suivi sans abandonner votre fichier d’origine. Commencez par un portefeuille et deux ou trois transactions.
+
+1. Dans Portfolio Performance, exportez les transactions du compte-titres en CSV. Cet export contient les achats et les ventes, mais pas les dividendes. Consultez le [manuel d’export](https://help.portfolio-performance.info/en/reference/file/export/) pour distinguer les fichiers de titres et d’espèces.
+2. Préparez un CSV avec la date, le type (achat ou vente), le symbole, la quantité et le **prix unitaire**. L’export brut de Portfolio Performance contient notamment le nombre de parts et un montant brut, pas une colonne prête à importer pour le prix unitaire. Reprenez le cours d’exécution dans votre historique ou sur l’avis d’opéré. N’utilisez pas le montant total de l’ordre comme prix unitaire.
+3. Dans BourseHorus, ouvrez le portefeuille de test et prévisualisez l’import. Vérifiez le titre, le sens de l’opération, la date, la quantité et le prix avant d’enregistrer. Ne supposez pas que les dividendes, frais, mouvements d’espèces ou taux de change sont repris par ce fichier.
+
+Exemple de fichier avec des chiffres fictifs, pour illustrer le format :
+
+```csv
+Date;Type;Symbole;Quantité;Prix
+2025-03-03;Achat;AI.PA;3;100,00
+```
+
+Ici, le prix à saisir est **100 € par action**, pas les **300 €** de l’ordre hors frais. L’import attend un fichier **.csv**, pas un fichier .xlsx ou XML.
+
+[Voir la démo du suivi de portefeuille boursier](/gestion-portefeuille-bourse#demo-portefeuille) · [Créer un compte BourseHorus](/signup)
