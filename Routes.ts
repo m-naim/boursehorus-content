@@ -98,15 +98,15 @@ const footerRoutes = [
   },
   {
     key: 3,
-    category: '',
+    category: 'Informations légales',
     routes: [
       {
-        href: '',
-        title: 'Privacy Policy',
+        href: '/fr/politique-de-confidentialite',
+        title: 'Politique de confidentialité',
       },
       {
-        href: '',
-        title: 'Terms & Conditions',
+        href: '/fr/cgu',
+        title: 'CGU',
       },
     ],
   },
