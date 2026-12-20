@@ -1,0 +1,60 @@
+---
+title: "Comment je suis passé de 526 actions à 10 lignes virtuelles avec BourseHorus"
+date: '2026-12-20'
+lastmod: '2026-12-20'
+tags: ['MCP', 'QWLD', 'Opportunités Quality', 'IA']
+draft: false
+summary: "AutoZone a franchi mon filtre grâce à un arrondi. Voici comment refaire la sélection World Quality avec un assistant IA, examiner les baisses et préparer la revue du trimestre suivant."
+images: []
+authors: ['default']
+---
+
+Le 20 décembre, je cherchais dans [World Quality](/app/market/QWLD) des entreprises dont le cours avait beaucoup baissé par rapport à sa trajectoire habituelle. Ma question était simple. **Les derniers résultats justifiaient-ils une telle baisse ?**
+
+Si j’avais seulement classé les titres par écart, j’aurais commencé par LPL Financial, à −3,0 écarts-types. J’ai pourtant ouvert en premier les dossiers d’EMCOR et d’AutoZone. Et à un arrondi près, AutoZone aurait pu manquer à l’appel.
+
+## Une règle que je peux rejouer chaque trimestre
+
+Pour cette première revue, mon assistant a lu l’API publique. J’ai voulu pouvoir répéter l’exercice sans rouvrir chaque page ni confier mes identifiants. Le [serveur MCP de BourseHorus](/fr/mcp) permet désormais de demander les mêmes calculs depuis un assistant compatible. Une fois connecté, voici la demande que je lui donne.
+
+> Utilise `screen_market` sur QWLD avec quatre filtres. Fixe annualPct à 10 minimum, sigma à −2,4 maximum, pe entre 0,01 et 20 et linearityPct à 75 minimum. Sépare ensuite les résultats selon que linearityPct atteint 85 ou reste en dessous. Donne-moi le nombre de titres examinés, les données manquantes et les dates des tendances. Classe chaque groupe par écart croissant. Garde les deux groupes séparés.
+
+Je cherche un cours dont la tendance sur cinq ans progresse d’au moins 10 % par an, avec une linéarité sur dix ans d’au moins 85 %. J’exige aussi un PER positif de 20 au maximum. Enfin, le cours doit se situer au moins 2,4 écarts-types sous sa tendance.
+
+Le 20 décembre 2026, sur **526 titres**, 34 avaient des indicateurs incomplets. Avec les tendances arrêtées au 18 décembre, cinq titres passaient le filtre. Pour AutoZone, l’écart brut de −2,389 σ devenait −2,4 σ à l’écran. Comparer les chiffres bruts aurait exclu le titre. J’ai conservé la règle de l’affichage et documenté cet arrondi dans le [guide de l’API](/fr/guide/api-boursehorus-agents).
+
+## Pourquoi j’ai retenu dix valeurs sur treize
+
+Je voulais suivre dix entreprises. J’ai abaissé un seul seuil, celui de la linéarité, à 75 %. Huit noms supplémentaires sont apparus. J’en ai choisi cinq pour confronter des activités différentes, du voyage à la construction résidentielle.
+
+| Groupe | Symboles |
+| --- | --- |
+| Filtre initial | EME, AZO, NVDA, LPLA, FICO |
+| Sélection complémentaire | BKNG, SNA, NVR, CRH, LII |
+| Autres candidats du groupe élargi | AGI, ALNY, DKS |
+
+L’assistant répartit les résultats du serveur entre ces deux groupes. Le choix des cinq lignes complémentaires m’appartient. Une nouvelle exécution utilise les données disponibles au moment de la demande et peut donc donner une autre liste.
+
+## Que faudrait-il vérifier pour changer d’avis ?
+
+> Avec `get_quotes`, compare EME, AZO et LPLA. Indique les unités et les dates. Pour chaque entreprise, formule une question à vérifier dans sa dernière publication trimestrielle.
+
+Chez EMCOR, je voulais savoir si les commandes se transformaient en chiffre d’affaires et en trésorerie. Chez AutoZone, je cherchais à comprendre si les ventes des magasins déjà ouverts résistaient malgré la pression sur les marges. La [revue de décembre et ses sources](/fr/analyse/opportunites-quality-qwld-decembre-2026) détaille les dix dossiers.
+
+Le MCP fournit les chiffres de marché. Pour expliquer une baisse, je consulte ensuite les publications des sociétés. Une trajectoire de cours régulière peut masquer une dégradation des bénéfices. Un écart de −3 σ ne donne ni un pourcentage de décote ni une date de rebond.
+
+## Préparer le rendez-vous du trimestre suivant
+
+> Avec `simulate_portfolio`, répartis 50 000 dollars virtuels entre EME, AZO, NVDA, LPLA, FICO, BKNG, SNA, NVR, CRH et LII. Affiche le prix utilisé et la quantité par ligne.
+
+Le point de départ est de 5 000 dollars par société, avec des fractions de titres et hors frais. Le serveur calcule cette répartition sans enregistrer le portefeuille. Je conserve séparément la composition datée et mes questions sur chaque entreprise.
+
+Au trimestre suivant, je fournirai cette liste à l’assistant pour comparer les entrées et les sorties. Si un titre disparaît, je veux savoir pourquoi. Le cours a-t-il rejoint sa tendance, le PER a-t-il augmenté ou manque-t-il simplement une donnée ? Ces trois réponses appellent des vérifications différentes.
+
+## Tester une répartition sur une période passée
+
+Pour partager une simulation, je peux aussi demander à l’assistant de préparer un portefeuille public.
+
+> Utilise `prepare_public_backtest` avec 10 000 USD répartis à parts égales entre EME et AZO depuis le 3 janvier 2024. Nomme le portefeuille « Deux valeurs américaines » et donne-moi le lien de vérification.
+
+Je contrôle les cours historiques et les quantités avant de confirmer la publication dans mon compte. Le portefeuille suit les achats initiaux sans rééquilibrage. Comme j’ai choisi ces deux valeurs en décembre 2026, leur parcours depuis 2024 illustre un scénario rétrospectif. Pour tester la règle de sélection elle-même, il faudrait reconstruire la composition de l’indice et les indicateurs disponibles à chaque revue.
