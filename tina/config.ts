@@ -46,6 +46,11 @@ export default defineConfig({
             required: true,
           },
           {
+            type: 'datetime',
+            name: 'lastmod',
+            label: 'Dernière mise à jour',
+          },
+          {
             type: 'string',
             name: 'summary',
             label: 'Résumé',
@@ -125,6 +130,11 @@ export default defineConfig({
             required: true,
           },
           {
+            type: 'datetime',
+            name: 'lastmod',
+            label: 'Dernière mise à jour',
+          },
+          {
             type: 'string',
             name: 'summary',
             label: 'Résumé',
@@ -180,6 +190,11 @@ export default defineConfig({
             name: 'date',
             label: 'Date',
             required: true,
+          },
+          {
+            type: 'datetime',
+            name: 'lastmod',
+            label: 'Dernière mise à jour',
           },
           {
             type: 'string',
